@@ -119,3 +119,60 @@ a:hover {
     text-align: center;
     border-top: 1px solid #2a475e;
 }
+
+.formulier {
+    max-width: 400px;
+    margin-top: 20px;
+}
+
+.veld {
+    margin-bottom: 15px;
+}
+
+.veld label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.veld input,
+.veld select,
+.veld textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #2a475e;
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: inherit;
+    background-color: #16202d;
+    color: #ffffff;
+}
+
+.veld input:focus,
+.veld select:focus,
+.veld textarea:focus {
+    outline: none;
+    border-color: #66c0f4;
+}
+
+.vinkje {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.vinkje input {
+    width: auto;
+}
+
+.vinkje label {
+    margin-bottom: 0;
+    font-weight: normal;
+}
+
+input.knop {
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
