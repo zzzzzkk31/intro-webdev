@@ -1,10 +1,24 @@
+<?php
+include "includes/db.php";
+
+$id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+
+$stmt = $pdo->prepare("SELECT * FROM producten WHERE id = :id");
+$stmt->execute(['id' => $id]);
+$product = $stmt->fetch();
+
+if (!$product) {
+    header("Location: index.php");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="nl">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Postal 2 - Steam Key Watcher</title>
+    <title><?php echo htmlspecialchars($product['naam']); ?> - Steam Key Watcher</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -23,12 +37,12 @@
             <a href="index.php">&larr; Terug naar alle games</a>
 
             <div class="detail">
-                <img src="images/postal2.jpg" alt="Postal 2">
+                <img src="images/<?php echo htmlspecialchars($product['afbeelding']); ?>" alt="<?php echo htmlspecialchars($product['naam']); ?>">
                 <div class="info">
-                    <h2>Postal 2</h2>
-                    <p class="prijs">&euro; 9,99</p>
-                    <p>Live a week in the life of &quot;The POSTAL Dude&quot;; a hapless everyman just trying to check off some chores. Buying milk, returning an overdue library book, getting Gary Coleman's autograph, what could possibly go wrong?</p>
-                    <a href="bestellen.php" class="knop">Bestellen</a>
+                    <h2><?php echo htmlspecialchars($product['naam']); ?></h2>
+                    <p class="prijs">&euro; <?php echo number_format($product['prijs'], 2, ',', '.'); ?></p>
+                    <p><?php echo nl2br(htmlspecialchars($product['omschrijving'])); ?></p>
+                    <a href="bestellen.php?id=<?php echo (int) $product['id']; ?>" class="knop">Bestellen</a>
                 </div>
             </div>
         </div> <!-- einde content -->
