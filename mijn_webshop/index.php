@@ -1,3 +1,7 @@
+<?php
+include "includes/db.php";
+$producten = $pdo->query("SELECT * FROM producten")->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="nl">
 
@@ -23,50 +27,16 @@
             <p>Welkom bij Steam Key Watcher. Hier vind je de goedkoopste Steam-keys.</p>
 
             <h2>Onze games</h2>
-            <div class="producten">
-                <div class="product">
-                    <img src="images/postal2.jpg" alt="Postal 2">
-                    <h3>Postal 2</h3>
-                    <p class="prijs">&euro; 9,99</p>
-                    <a href="detail.php" class="knop">Bekijk</a>
-                </div>
-
-                <div class="product">
-                    <img src="images/portal2.jpg" alt="Portal 2">
-                    <h3>Portal 2</h3>
-                    <p class="prijs">&euro; 8,19</p>
-                    <a href="detail2.php" class="knop">Bekijk</a>
-                </div>
-
-                <div class="product">
-                    <img src="images/cs2.jpg" alt="Counter-Strike 2">
-                    <h3>Counter-Strike 2</h3>
-                    <p class="prijs">&euro; 0,00</p>
-                    <a href="detail1.php" class="knop">Bekijk</a>
-                </div>
-
-                <div class="product">
-                    <img src="images/left4dead.jpg" alt="Left 4 Dead 2">
-                    <h3>Left 4 Dead 2</h3>
-                    <p class="prijs">&euro; 9,75</p>
-                    <a href="detail3.php" class="knop">Bekijk</a>
-                </div>
-
-                <div class="product">
-                    <img src="images/halflife2.jpg" alt="Half-Life 2">
-                    <h3>Half-Life 2</h3>
-                    <p class="prijs">&euro; 9,75</p>
-                    <a href="detail4.php" class="knop">Bekijk</a>
-                </div>
-
-                <div class="product">
-                    <img src="images/tf2.jpg" alt="Team Fortress 2">
-                    <h3>Team Fortress 2</h3>
-                    <p class="prijs">&euro; 0,00</p>
-                    <a href="detail5.php" class="knop">Bekijk</a>
-                </div>
-            </div> <!-- einde producten -->
-
+<div class="producten">
+    <?php foreach ($producten as $product) { ?>
+        <div class="product">
+            <img src="images/<?php echo $product['afbeelding']; ?>" alt="<?php echo $product['naam']; ?>">
+            <h3><?php echo $product['naam']; ?></h3>
+            <p class="prijs">&euro; <?php echo number_format($product['prijs'], 2, ',', '.'); ?></p>
+            <a href="detail.php?id=<?php echo $product['id']; ?>" class="knop">Bekijk</a>
+        </div>
+    <?php } ?>
+</div>
             <h2>Over ons</h2>
             <p>Steam Key Watcher is gemaakt door een student van het GLU.</p>
 
