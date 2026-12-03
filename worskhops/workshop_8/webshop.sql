@@ -1,4 +1,3 @@
--- SneakerSpot database (workshop 9), inclusief stap 4: Samba op 109.00 en een zevende sneaker
 CREATE DATABASE IF NOT EXISTS webshop CHARACTER SET utf8mb4;
 USE webshop;
 
@@ -12,10 +11,9 @@ CREATE TABLE producten (
 );
 
 INSERT INTO producten (naam, prijs, omschrijving, afbeelding) VALUES
-('Nike Air Max 90', 149.99, 'De Nike Air Max 90 is een klassieker uit 1990, met zichtbare Air-demping in de hak. Comfortabel voor de hele dag.', 'airmax90.jpg'),
-('Adidas Samba', 109.00, 'De Adidas Samba is ooit gemaakt als zaalvoetbalschoen en is nu een van de populairste sneakers.', 'samba.jpg'),
-('New Balance 550', 129.99, 'De New Balance 550 is een basketbalschoen uit de jaren 80, met een stevige leren bovenkant.', 'nb550.jpg'),
-('Nike Dunk Low', 119.99, 'De Nike Dunk Low komt in heel veel kleurcombinaties en past bij bijna alles.', 'dunklow.jpg'),
-('Puma Suede', 79.95, 'De Puma Suede heeft een bovenkant van suède en bestaat al sinds 1968.', 'suede.jpg'),
-('Vans Old Skool', 74.99, 'De Vans Old Skool is een skateschoen met de bekende streep aan de zijkant.', 'oldskool.jpg'),
-('Converse Chuck Taylor All Star', 69.99, 'De Converse Chuck Taylor All Star is een canvas sneaker die al sinds 1917 wordt gemaakt.', 'chucktaylor.jpg');
+('Postal 2', 9.99, 'Live a week in the life of "The POSTAL Dude"; a hapless everyman just trying to check off some chores. Buying milk, returning an overdue library book, what could possibly go wrong?', 'postal2.jpg'),
+('Portal 2', 8.19, 'Los puzzels op met je portal gun, alleen of samen in co-op.', 'portal2.jpg'),
+('Counter-Strike 2', 0.00, 'De bekende tactische shooter van Valve, gratis te spelen.', 'cs2.jpg'),
+('Left 4 Dead 2', 9.75, 'Overleef met vier spelers samen hordes zombies.', 'left4dead.jpg'),
+('Half-Life 2', 9.75, 'Speel als Gordon Freeman in de klassieke shooter van Valve.', 'halflife2.jpg'),
+('Team Fortress 2', 0.00, 'Gratis team-shooter met negen verschillende classes.', 'tf2.jpg');

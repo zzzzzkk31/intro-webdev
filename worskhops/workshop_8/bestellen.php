@@ -1,26 +1,21 @@
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bestellen - Steam-keys</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <div id="container">
-        <div id="header">
-            <h1>Steam-keys</h1>
-            <ul id="menu">
-                <li><a href="index.php">Producten</a></li>
-                <li><a href="#">Over ons</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-        </div> <!-- einde header -->
+<?php
+include "includes/db.php";
+// Welk product wordt besteld? bestellen.php?id=1
+$id = $_GET['id'] ?? 0;
+$stmt = $pdo->prepare("SELECT * FROM producten WHERE id = ?");
+$stmt->execute([$id]);
+$product = $stmt->fetch();
+if (!$product) {
+    echo "Product niet gevonden";
+    exit;
+}
+$titel = "Bestellen - Steam-keys";
+?>
+<?php include "includes/header.php"; ?>
 
-        <div id="content">
-            <h2>Bestellen: Postal 2</h2>
+            <h2>Bestellen: <?php echo htmlspecialchars($product['naam']); ?></h2>
 
-            <form class="formulier">
+            <form action="bedankt.php" method="post" class="formulier">
                 <div class="veld">
                     <label for="voornaam">Voornaam</label>
                     <input type="text" id="voornaam" name="voornaam" placeholder="Bijvoorbeeld: Sanne" required>
@@ -55,11 +50,9 @@
                     <label for="voorwaarden">Ik ga akkoord met de voorwaarden</label>
                 </div>
 
+                <!-- Onzichtbaar veld: stuurt mee welk product besteld wordt -->
+                <input type="hidden" name="product_id" value="<?php echo $product['id']; ?>">
                 <input type="submit" value="Bestelling plaatsen" class="knop">
             </form>
-        </div> <!-- einde content -->
 
-        <div id="footer">&copy; 2026 Steam-keys</div>
-    </div> <!-- einde container -->
-</body>
-</html>
+<?php include "includes/footer.php"; ?>
