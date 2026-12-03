@@ -1,3 +1,9 @@
+<?php
+include "includes/db.php";
+$producten = $pdo->query("SELECT * FROM producten")->fetchAll();
+// Welke game komt uit detail.php? bestellen.php?id=1
+$gekozen_id = (int) ($_GET['id'] ?? 0);
+?>
 <!DOCTYPE html>
 <html lang="nl">
 
@@ -24,16 +30,15 @@
 
             <h2>Bestellen</h2>
 
-            <form class="formulier">
+            <form action="bedankt.php" method="post" class="formulier">
                 <div class="veld">
                     <label for="game">Game</label>
-                    <select id="game" name="game">
-                        <option value="postal2">Postal 2 - &euro; 9,99</option>
-                        <option value="portal2">Portal 2 - &euro; 8,19</option>
-                        <option value="cs2">Counter-Strike 2 - &euro; 0,00</option>
-                        <option value="left4dead2">Left 4 Dead 2 - &euro; 9,75</option>
-                        <option value="halflife2">Half-Life 2 - &euro; 9,75</option>
-                        <option value="tf2">Team Fortress 2 - &euro; 0,00</option>
+                    <select id="game" name="product_id">
+                        <?php foreach ($producten as $product) { ?>
+                            <option value="<?php echo $product['id']; ?>" <?php if ($product['id'] == $gekozen_id) { echo 'selected'; } ?>>
+                                <?php echo htmlspecialchars($product['naam']); ?> - &euro; <?php echo number_format($product['prijs'], 2, ',', '.'); ?>
+                            </option>
+                        <?php } ?>
                     </select>
                 </div>
 
