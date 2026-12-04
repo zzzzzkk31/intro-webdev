@@ -198,6 +198,51 @@ input.knop {
     border-radius: 4px;
 }
 
+.filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter a {
+    padding: 6px 14px;
+    border: 1px solid #2a475e;
+    border-radius: 20px;
+    background-color: #16202d;
+}
+
+.filter a.actief {
+    background-color: #66c0f4;
+    color: #171a21;
+}
+
+.gallery {
+    width: 450px;
+    max-width: 100%;
+    flex-shrink: 0;
+}
+
+.thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.detail .thumbs img {
+    width: 80px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 2px solid #2a475e;
+    cursor: pointer;
+}
+
+.detail .thumbs img:hover {
+    border-color: #66c0f4;
+}
+
 @media (max-width: 700px) {
     #header {
         flex-direction: column;

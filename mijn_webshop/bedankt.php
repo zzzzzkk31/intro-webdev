@@ -6,6 +6,7 @@ $voornaam = trim($_POST['voornaam'] ?? '');
 $achternaam = trim($_POST['achternaam'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $aantal = (int) ($_POST['aantal'] ?? 1);
+$opmerking = trim($_POST['opmerking'] ?? '');
 
 // checken of alles goed is ingevuld
 $fouten = [];
@@ -33,6 +34,23 @@ $product = $stmt->fetch();
 // Totaalprijs: aantal keer de prijs
 $totaal = $product ? $aantal * $product['prijs'] : 0;
 
+// alles goed? dan de bestelling opslaan in de tabel bestellingen
+if ($product && !$fouten) {
+    $stmt = $pdo->prepare("INSERT INTO bestellingen (product_id, voornaam, achternaam, email, aantal, opmerking, totaal)
+                           VALUES (:product_id, :voornaam, :achternaam, :email, :aantal, :opmerking, :totaal)");
+    $stmt->execute([
+        'product_id' => $product['id'],
+        'voornaam' => $voornaam,
+        'achternaam' => $achternaam,
+        'email' => $email,
+        'aantal' => $aantal,
+        'opmerking' => $opmerking,
+        'totaal' => $totaal,
+    ]);
+    // nummer van de bestelling, laten we zien op de pagina
+    $bestelnummer = $pdo->lastInsertId();
+}
+
 $titel = "Bedankt - Steam Key Watcher";
 include "includes/header.php";
 ?>
@@ -54,6 +72,7 @@ include "includes/header.php";
                 <h2>Bedankt, <?php echo htmlspecialchars($voornaam); ?>!</h2>
                 <p>Je bestelling van <strong><?php echo htmlspecialchars($product['naam']); ?></strong> is ontvangen.</p>
                 <p>
+                    Bestelnummer: <?php echo (int) $bestelnummer; ?><br>
                     Aantal: <?php echo $aantal; ?><br>
                     Totaal: &euro; <?php echo number_format($totaal, 2, ',', '.'); ?>
                 </p>
