@@ -7,7 +7,7 @@ $achternaam = trim($_POST['achternaam'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $aantal = (int) ($_POST['aantal'] ?? 1);
 
-// Controle op de server: de browser-controle (required) kun je omzeilen
+// checken of alles goed is ingevuld
 $fouten = [];
 if ($voornaam == '') {
     $fouten[] = "Vul je voornaam in.";
