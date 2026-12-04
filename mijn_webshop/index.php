@@ -8,7 +8,7 @@ include "includes/header.php";
 ?>
             <p>Welkom bij Steam Key Watcher. Hier vind je de goedkoopste Steam-keys.</p>
 
-            <h2>Onze games</h2>
+            <h2 id="games">Onze games</h2>
 
             <!-- Voor elke game uit de database een kaart -->
             <div class="producten">
@@ -23,7 +23,7 @@ include "includes/header.php";
                 <?php } ?>
             </div>
 
-            <h2>Over ons</h2>
+            <h2 id="over-ons">Over ons</h2>
             <p>Steam Key Watcher is gemaakt door een student van het GLU.</p>
 
             <h3>Hoe werkt onze website?</h3>

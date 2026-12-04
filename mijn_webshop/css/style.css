@@ -213,6 +213,12 @@ input.knop {
     cursor: pointer;
 }
 
+/* Plaatje van de gekozen game boven het bestelformulier */
+.besteld-plaatje {
+    width: 200px;
+    border-radius: 4px;
+}
+
 /* Smal scherm (telefoon): alles onder elkaar */
 @media (max-width: 700px) {
     #header {
