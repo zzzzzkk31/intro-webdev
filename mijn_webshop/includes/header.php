@@ -15,8 +15,8 @@
             <h1>Steam Key Watcher</h1>
             <ul id="menu">
                 <li><a href="index.php">Home</a></li>
-                <li><a href="index.php">Games</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="index.php#games">Games</a></li>
+                <li><a href="index.php#over-ons">Over ons</a></li>
             </ul>
         </div> <!-- einde header -->
 

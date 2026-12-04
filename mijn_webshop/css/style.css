@@ -193,6 +193,11 @@ input.knop {
     cursor: pointer;
 }
 
+.besteld-plaatje {
+    width: 200px;
+    border-radius: 4px;
+}
+
 @media (max-width: 700px) {
     #header {
         flex-direction: column;

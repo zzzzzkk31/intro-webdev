@@ -6,12 +6,27 @@ $producten = $pdo->query("SELECT * FROM producten")->fetchAll();
 // Welke game komt uit detail.php? bestellen.php?id=1
 $gekozen_id = (int) ($_GET['id'] ?? 0);
 
+// De gekozen game opzoeken, zodat we de naam boven het formulier kunnen tonen
+$gekozen = null;
+foreach ($producten as $product) {
+    if ($product['id'] == $gekozen_id) {
+        $gekozen = $product;
+    }
+}
+
 $titel = "Bestellen - Steam Key Watcher";
 include "includes/header.php";
 ?>
             <a href="index.php">&larr; Terug naar alle games</a>
 
-            <h2>Bestellen</h2>
+            <?php if ($gekozen) { ?>
+                <!-- Laat zien welke game de bezoeker bestelt -->
+                <h2>Bestellen: <?php echo htmlspecialchars($gekozen['naam']); ?></h2>
+                <img src="images/<?php echo htmlspecialchars($gekozen['afbeelding']); ?>" alt="<?php echo htmlspecialchars($gekozen['naam']); ?>" class="besteld-plaatje">
+            <?php } else { ?>
+                <h2>Bestellen</h2>
+                <p>Kies hieronder welke game je wilt bestellen.</p>
+            <?php } ?>
 
             <!-- Het formulier stuurt de gegevens naar bedankt.php -->
             <form action="bedankt.php" method="post" class="formulier">
