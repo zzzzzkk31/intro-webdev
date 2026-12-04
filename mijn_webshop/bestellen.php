@@ -1,41 +1,25 @@
 <?php
+// Alle games ophalen voor de keuzelijst
 include "includes/db.php";
 $producten = $pdo->query("SELECT * FROM producten")->fetchAll();
+
 // Welke game komt uit detail.php? bestellen.php?id=1
 $gekozen_id = (int) ($_GET['id'] ?? 0);
+
+$titel = "Bestellen - Steam Key Watcher";
+include "includes/header.php";
 ?>
-<!DOCTYPE html>
-<html lang="nl">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bestellen - Steam Key Watcher</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-    <div id="container">
-        <div id="header">
-            <h1>Steam Key Watcher</h1>
-            <ul id="menu">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="index.php">Games</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-        </div> <!-- einde header -->
-
-        <div id="content">
             <a href="index.php">&larr; Terug naar alle games</a>
 
             <h2>Bestellen</h2>
 
+            <!-- Het formulier stuurt de gegevens naar bedankt.php -->
             <form action="bedankt.php" method="post" class="formulier">
                 <div class="veld">
                     <label for="game">Game</label>
                     <select id="game" name="product_id">
                         <?php foreach ($producten as $product) { ?>
-                            <option value="<?php echo $product['id']; ?>" <?php if ($product['id'] == $gekozen_id) { echo 'selected'; } ?>>
+                            <option value="<?php echo (int) $product['id']; ?>" <?php if ($product['id'] == $gekozen_id) { echo 'selected'; } ?>>
                                 <?php echo htmlspecialchars($product['naam']); ?> - &euro; <?php echo number_format($product['prijs'], 2, ',', '.'); ?>
                             </option>
                         <?php } ?>
@@ -74,11 +58,4 @@ $gekozen_id = (int) ($_GET['id'] ?? 0);
 
                 <input type="submit" value="Bestelling plaatsen" class="knop">
             </form>
-        </div> <!-- einde content -->
-
-        <div id="footer">
-            <p>&copy; 2026 Steam Key Watcher</p>
-        </div> <!-- einde footer -->
-    </div> <!-- einde container -->
-</body>
-</html>
+<?php include "includes/footer.php"; ?>
