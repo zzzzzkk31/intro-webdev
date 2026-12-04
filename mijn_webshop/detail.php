@@ -9,6 +9,17 @@ $stmt = $pdo->prepare("SELECT * FROM producten WHERE id = :id");
 $stmt->execute(['id' => $id]);
 $product = $stmt->fetch();
 
+// extra foto's van deze game voor de gallery
+$stmt = $pdo->prepare("SELECT * FROM fotos WHERE product_id = :id");
+$stmt->execute(['id' => $id]);
+$fotos = [];
+foreach ($stmt->fetchAll() as $foto) {
+    // alleen foto's die echt in de map staan, anders krijg je kapotte plaatjes
+    if (file_exists("images/gallery/" . $foto['bestand'])) {
+        $fotos[] = $foto;
+    }
+}
+
 // Titel van het tabblad: naam van de game, of een melding als hij niet bestaat
 $titel = $product ? $product['naam'] . " - Steam Key Watcher" : "Game niet gevonden - Steam Key Watcher";
 include "includes/header.php";
@@ -24,7 +35,20 @@ include "includes/header.php";
                 </div>
             <?php } else { ?>
                 <div class="detail">
-                    <img src="images/<?php echo htmlspecialchars($product['afbeelding']); ?>" alt="<?php echo htmlspecialchars($product['naam']); ?>">
+                    <div class="gallery">
+                        <!-- grote foto, wordt vervangen als je op een kleine foto klikt -->
+                        <img src="images/<?php echo htmlspecialchars($product['afbeelding']); ?>" alt="<?php echo htmlspecialchars($product['naam']); ?>" id="grote-foto">
+
+                        <?php if ($fotos) { ?>
+                            <div class="thumbs">
+                                <!-- de hoofdfoto ook als kleine foto, zodat je terug kan -->
+                                <img src="images/<?php echo htmlspecialchars($product['afbeelding']); ?>" alt="<?php echo htmlspecialchars($product['naam']); ?>" onclick="toonFoto(this)">
+                                <?php foreach ($fotos as $foto) { ?>
+                                    <img src="images/gallery/<?php echo htmlspecialchars($foto['bestand']); ?>" alt="Screenshot van <?php echo htmlspecialchars($product['naam']); ?>" onclick="toonFoto(this)">
+                                <?php } ?>
+                            </div>
+                        <?php } ?>
+                    </div>
                     <div class="info">
                         <p class="categorie"><?php echo htmlspecialchars($product['categorie']); ?></p>
                         <h2><?php echo htmlspecialchars($product['naam']); ?></h2>
@@ -34,4 +58,11 @@ include "includes/header.php";
                     </div>
                 </div>
             <?php } ?>
+
+            <script>
+                // klik op een kleine foto: die wordt de grote foto
+                function toonFoto(thumb) {
+                    document.getElementById('grote-foto').src = thumb.src;
+                }
+            </script>
 <?php include "includes/footer.php"; ?>
