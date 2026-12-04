@@ -19,7 +19,7 @@ a:hover {
 }
 
 #container {
-    width: 960px;
+    max-width: 960px;
     margin: 0 auto;
 }
 
@@ -82,6 +82,13 @@ a:hover {
     border-radius: 4px;
 }
 
+.categorie {
+    margin: 10px 0 0;
+    color: #66c0f4;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
 .prijs {
     color: #a4d007;
     font-weight: bold;
@@ -109,7 +116,16 @@ a:hover {
 
 .detail img {
     width: 450px;
+    max-width: 100%;
     border-radius: 8px;
+}
+
+.melding {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #2a475e;
+    border-radius: 8px;
+    background-color: #16202d;
 }
 
 #footer {
@@ -175,4 +191,23 @@ input.knop {
     border: none;
     font-size: 16px;
     cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    #header {
+        flex-direction: column;
+        padding-bottom: 10px;
+    }
+
+    #menu {
+        padding: 0;
+    }
+
+    .product {
+        width: 100%;
+    }
+
+    .detail {
+        flex-direction: column;
+    }
 }
